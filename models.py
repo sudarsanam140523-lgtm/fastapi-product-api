@@ -8,4 +8,5 @@ class Product(Base):
     name = Column(String, index=True)
     price = Column(Float)
     inventory = Column(Integer)
+    description = Column(String, nullable=True)
     
