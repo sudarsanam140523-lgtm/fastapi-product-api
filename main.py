@@ -26,6 +26,7 @@ def create_product(product: schemas.ProductCreate, db: Session = Depends(get_db)
     db.add(db_product)
     db.commit()
     db.refresh(db_product)
+    description=product.description 
     return db_product
 
 @app.get("/products/{product_id}", response_model=schemas.Product)
@@ -49,7 +50,7 @@ def update_product(product_id: int, product: schemas.ProductCreate, db: Session 
     db_product.name = product.name
     db_product.price = product.price
     db_product.inventory = product.inventory
-    
+    db_product.description = product.description 
     db.commit()
     db.refresh(db_product)
     return db_product
